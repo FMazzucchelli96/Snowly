@@ -1,0 +1,53 @@
+:root { color-scheme: dark; --iron: #1c2a31; --iron2: #2a3c45; --line: #4b626d; --ice: #e4f0f3; --dim: #a9bfc8; --ember: #e4572e; --title: 'Grenze Gotisch', 'Luminari', Georgia, serif }
+* { box-sizing: border-box; min-width: 0 }
+html, body { height: 100%; margin: 0; overflow: hidden }
+body { background: #a9c3cf; color: var(--ice); font: 16px/1.4 'Alegreya Sans', 'Segoe UI', sans-serif; user-select: none; -webkit-user-select: none }
+canvas { display: block }
+#scene, #over { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; outline: 0 }
+#over { pointer-events: none }
+.menu .game { display: none !important }
+button { font: inherit; color: inherit; background: var(--iron2); border: 1px solid var(--line); border-radius: 4px; min-height: 44px; padding: 4px 12px; cursor: pointer; touch-action: manipulation }
+button:hover { background: #38505b }
+button:focus-visible, summary:focus-visible { outline: 3px solid #fff; outline-offset: 1px }
+
+#top { position: absolute; top: 0; left: 0; right: 0; display: flex; gap: 22px; align-items: center; padding: 4px 12px; background: var(--iron); border-bottom: 2px solid var(--line) }
+.res { line-height: 1.05; white-space: nowrap } .res b { display: block; font-size: 21px; font-variant-numeric: tabular-nums } .res span { font-size: 13px; color: var(--dim) } .res i { font-style: normal; color: #a8e0b2 }
+#top nav { margin-left: auto; display: flex; gap: 6px }
+#powers { position: absolute; right: 10px; top: 66px; display: grid; gap: 7px; justify-items: end }
+#powers p { margin: 0; padding: 2px 10px; background: var(--iron); border-radius: 4px; font-size: 14px }
+#powers button { position: relative; width: 54px; height: 54px; border-radius: 50%; padding: 11px; overflow: hidden; border-width: 2px }
+#powers button.own { border-color: #fff; background: var(--fc) } #powers button.can { border-color: var(--ember) } #powers button.no { opacity: .62 } #powers button.on, #cmd button.on { outline: 3px solid var(--ember) }
+#powers small { position: absolute; inset: auto 0 0; font-size: 13px; line-height: 17px; background: #10191ddd }
+svg.g { display: block; width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round }
+.cd { position: absolute; inset: 0; background: #0b1216bb; transform-origin: bottom; pointer-events: none }
+#log { position: absolute; top: 66px; left: 12px; display: grid; gap: 4px; justify-items: start; pointer-events: none; max-width: min(60vw, 420px) }
+#log div { background: #1c2a31e6; padding: 4px 10px; border-radius: 4px; font-size: 15px } #log .bad { background: #93301a } #log .good { background: #23633f }
+#hint { position: absolute; left: 50%; bottom: 200px; transform: translateX(-50%); background: var(--iron); border: 1px solid var(--line); border-radius: 4px; padding: 6px 14px; text-align: center; pointer-events: none; max-width: 92vw } #hint:empty { display: none }
+
+#hud { position: absolute; left: 0; right: 0; bottom: 0; height: 176px; display: grid; grid-template-columns: 196px minmax(170px, 270px) minmax(0, 1fr); background: linear-gradient(#2a3c45, #1c2a31 22%); border-top: 2px solid var(--line) }
+#orb { position: relative; margin: -26px 0 0 8px; width: 184px; height: 184px; border-radius: 50%; padding: 7px; background: conic-gradient(#8ea6b0, #4b626d, #b9cdd5, #3c515b, #8ea6b0); box-shadow: 0 3px 10px #0008 }
+#mini { width: 100%; height: 100%; border-radius: 50%; touch-action: none; cursor: pointer }
+#info { padding: 12px 14px; border-right: 1px solid #0006; overflow: hidden } #info h2 { font: 700 23px/1.05 var(--title); margin: 0 0 2px } #info p { margin: 0 0 5px; font-size: 14px; line-height: 1.25; color: var(--dim) }
+.bar { height: 9px; background: #0d1518; border-radius: 2px; margin: 3px 0 5px; overflow: hidden } .bar i { display: block; height: 100%; background: #62c27c } .bar.x i { background: #e9c65b } .bar.q i { background: #7ec4dc }
+#army { display: flex; flex-wrap: wrap; gap: 4px; max-height: 96px; overflow: auto } #army button { padding: 1px 7px 1px 1px; min-height: 36px; display: flex; align-items: center; gap: 2px; font-size: 15px } #army img { width: 32px; height: 32px }
+#queue { display: flex; gap: 3px } #queue button { width: 38px; min-height: 38px; height: 38px; padding: 1px } #queue img, #queue svg { width: 100%; height: 100% }
+#cmd { display: flex; flex-wrap: wrap; align-content: center; gap: 7px; padding: 8px 12px; overflow: auto }
+#cmd button { position: relative; width: 106px; height: 74px; padding: 3px 5px; display: grid; grid-template: 44px 1fr / 44px 1fr; align-items: center; text-align: left; font-size: 14px; line-height: 1.02; overflow: hidden }
+#cmd button img, #cmd button svg { grid-row: 1; width: 44px; height: 44px; padding: 0 } #cmd button svg { padding: 7px } #cmd button b { font-size: 16px; text-align: right; font-variant-numeric: tabular-nums } #cmd button span { grid-column: 1 / 3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis } #cmd button.no { opacity: .5 }
+
+#menu { position: absolute; inset: 0; display: none; overflow: auto; padding: 24px max(5vw, 16px) } .menu #menu { display: flex }
+#menu .card { margin: auto auto auto 0; width: min(440px, 100%); background: var(--iron); border: 1px solid var(--line); border-radius: 6px; padding: 24px; box-shadow: 0 12px 40px #0b1a2266 }
+h1 { font: 700 52px/1 var(--title); margin: 0 0 10px } #menu p { margin: 0 0 16px; font-size: 17px }
+#factions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px } #factions button { padding: 6px 8px 10px; font-weight: 700; font-size: 17px; line-height: 1.1 } #factions img { display: block; width: 100%; height: 124px; object-fit: contain; pointer-events: none } #factions span { display: block; font-weight: 400; font-size: 14px; color: var(--dim); margin-top: 3px }
+#factions [aria-checked=true] { background: var(--fc); border-color: #fff } #factions [aria-checked=true] span { color: #fff }
+#diff { display: grid; grid-template-columns: repeat(3, 1fr); margin: 8px 0 14px; gap: 8px } #diff [aria-checked=true] { background: var(--ice); color: var(--iron) }
+.go { width: 100%; min-height: 54px; background: #b93d18; border-color: var(--ember); color: #fff; font-size: 20px; font-weight: 700 } .go:hover { background: #cc481f }
+details { margin-top: 12px } summary { cursor: pointer; padding: 8px 0 } details ul { margin: 0; padding-left: 18px; font-size: 15px } details li { margin-bottom: 5px }
+.stats { display: grid; grid-template-columns: 1fr auto auto; gap: 4px 18px; margin: 0 0 16px } .stats b { text-align: right }
+
+@media (max-width: 760px) {
+  #top { gap: 12px; padding: 3px 8px } .res b { font-size: 18px } #top nav { gap: 4px } #top nav button { padding: 2px 8px; font-size: 14px }
+  #hud { grid-template: 72px 108px / 124px minmax(0, 1fr); height: 180px } #orb { width: 116px; height: 116px; margin: -46px 0 0 4px; padding: 5px } #info { border: 0; padding: 6px 10px } #info p.d { display: none } #info h2 { font-size: 20px } #army { max-height: 40px } 
+  #cmd { grid-column: 1 / 3; flex-wrap: nowrap; justify-content: flex-start; padding: 6px 8px } #cmd button { flex: none } #queue { position: absolute; right: 8px; top: 6px }
+}
+@media (max-width: 460px) { #bSpeed { display: none } h1 { font-size: 42px } #factions img { height: 92px } .res span { font-size: 13px } #inc { display: none } }

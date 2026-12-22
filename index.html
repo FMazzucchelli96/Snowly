@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Corona d’inverno</title>
+<meta name="claude:search" content="Prototipo di gioco strategico in tempo reale (RTS) fantasy in 3D, in italiano, ispirato ai classici La Battaglia per la Terra di Mezzo. Si sceglie tra Regni del Nord e Dominio del Gelo, si costruisce la base, si addestrano battaglioni ed eroi, si usano poteri e si abbatte la fortezza nemica su una mappa innevata.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Grenze+Gotisch:wght@500;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="menu">
+<canvas id="scene" tabindex="0" aria-label="Campo di battaglia"></canvas>
+<canvas id="over" aria-hidden="true"></canvas>
+
+<header id="top" class="game">
+  <div class="res"><b id="gold">0</b><span>monete <i id="inc"></i></span></div>
+  <div class="res"><b id="cp">0</b><span>comando</span></div>
+  <div class="res"><b id="clock">0:00</b><span id="speedL">velocità 1×</span></div>
+  <nav><button id="bSpeed" type="button">Velocità</button><button id="bMute" type="button">Audio sì</button><button id="bPause" type="button">Pausa</button></nav>
+</header>
+<aside id="powers" class="game" aria-label="Poteri"></aside>
+<div id="log" class="game" role="status"></div>
+<div id="hint" class="game"></div>
+
+<footer id="hud" class="game">
+  <div id="orb"><canvas id="mini" width="220" height="220" aria-label="Minimappa"></canvas></div>
+  <section id="info"></section>
+  <section id="cmd"></section>
+</footer>
+
+<main id="menu">
+  <div class="card">
+    <h1>Corona d’inverno</h1>
+    <p id="lead">Il Re Stregone è tornato e il fiume si è ghiacciato. Scegli da che parte del guado stare.</p>
+    <div id="factions" role="radiogroup" aria-label="Fazione"></div>
+    <div id="diff" role="radiogroup" aria-label="Difficoltà"></div>
+    <button id="start" type="button" class="go">Inizia la battaglia</button>
+    <details id="help"><summary>Come si gioca</summary>
+      <ul>
+        <li><b>Obiettivo:</b> abbatti la fortezza nemica e difendi la tua.</li>
+        <li><b>Mouse:</b> sinistro per selezionare o trascinare un riquadro, destro per muovere e attaccare, rotella per lo zoom, tasto centrale per spostare la vista.</li>
+        <li><b>Tastiera:</b> frecce per la vista, Q ed E per ruotarla, A attacco in marcia, S ferma, H fortezza, F tutto l’esercito, Maiusc+1…9 crea un gruppo, 1…9 lo richiama, spazio per la pausa.</li>
+        <li><b>Tocco:</b> un dito sposta la vista, due dita per lo zoom; tocca un battaglione, poi la meta.</li>
+        <li><b>Economia:</b> le fattorie rendono di più se distanti tra loro. Gli avamposti si conquistano restandoci vicino.</li>
+        <li><b>Vantaggi:</b> picche battono cavalleria, cavalleria batte arcieri, arcieri e spade battono picche.</li>
+      </ul></details>
+  </div>
+</main>
+<noscript>Serve JavaScript per giocare.</noscript>
+<script src="vendor/three.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/map.js"></script>
+<script src="js/sim.js"></script>
+<script src="js/models.js"></script>
+<script src="js/render.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/ui.js"></script>
+</body>
+</html>
